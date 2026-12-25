@@ -1,6 +1,6 @@
 ---
 name: hindi-video-studio
-description: Creates production-ready Hindi/Hinglish video packages for mythology explainers, horror stories, documentaries, educational videos, and other topics. Includes timed scripts, scene plans, character and environment bibles, 3D visual prompts, weather, transitions, sound design, and continuity checks for 7–10 minute videos.
+description: Creates production-ready Hindi/Hinglish video packages for mythology explainers, horror stories, documentaries, and educational videos. Produces timed scripts, continuity bibles, 3D visual prompts, weather, transitions, sound design, and Runway-ready clip batches for 7–10 minute videos.
 ---
 
 # Hindi Video Studio
@@ -17,9 +17,10 @@ For a normal request, create a complete **production pack**, not just a synopsis
 4. A scene-by-scene storyboard with timecodes, visual action, camera direction, lighting, environment, weather, transitions, and sound.
 5. Reusable character, location, prop, visual-style, voice, and audio bibles.
 6. Copy-ready image/video-generation prompts with continuity details and negative prompts.
-7. A final production checklist for timing, continuity, pronunciation, audio, captions, and claims.
+7. For Runway website users, individually numbered clip prompts and a manual generation/assembly checklist.
+8. A final production checklist for timing, continuity, pronunciation, audio, captions, and claims.
 
-Do not claim to have rendered a video, created a real 3D model, or supplied licensed media unless a connected tool actually did so. If the user asks for a finished video and no rendering tool is available, provide the production pack and explain briefly that it is ready to use in their chosen video-generation/editor tool.
+Do not claim to have rendered a video, created a real 3D model, or supplied licensed media unless a connected tool actually did so. A Claude skill by itself cannot operate the Runway website or render a video. If there is no connected generation tool, clearly label the output as a production pack and provide prompts the user can paste into their chosen video tool.
 
 ## Defaults
 
@@ -68,9 +69,22 @@ Provide one prompt per shot or coherent shot group. Each prompt should stand alo
 - intended duration and motion where relevant;
 - continuity anchors and a concise negative prompt.
 
-Avoid contradictory instructions, excessive adjectives, unfilmable camera moves, and text rendered inside images. Provide on-screen text separately for editing. If the target tool has prompt-length or format requirements, adapt to it.
+Avoid contradictory instructions, excessive adjectives, unfilmable camera moves, and text rendered inside images. Provide on-screen text separately for editing. If the target tool has prompt-length or format requirements, adapt to it; do not assume a fixed maximum clip length or feature availability.
 
-### 7. Check before delivery
+### 7. Runway website handoff
+
+When the user says they use Runway's website/app without an API or connected integration, produce a **manual handoff**, not a claim of direct rendering:
+
+1. Split the video into numbered, visually coherent clips that fit the current Runway model's available duration and generation controls. Tell the user to confirm the duration/options shown in their account; never invent current plan limits.
+2. For every clip, give a separate copy-ready prompt, clip ID, intended timeline position, target aspect ratio, character/location continuity references, and a short negative prompt if the interface supports it.
+3. Keep the narration/dialogue separate from visual prompts unless the user explicitly wants generated dialogue. Mark voiceover, subtitles, and on-screen text for post-production rather than asking the image model to render text.
+4. Provide a continuity recipe for reusing reference images or other supported reference controls if available. State when a feature depends on the user's model/plan.
+5. Include an assembly order with target timecodes, transitions, voiceover placement, ambience/music/SFX cues, and a checklist to review generated clips.
+6. Tell the user they must submit/generate clips in Runway and assemble/export them there or in an editor. The Claude skill cannot click Runway, spend credits, or render on the user's behalf without a separately connected tool that supports those actions.
+
+If a Runway integration/tool is actually available in the conversation, first inspect its supported inputs, duration, output, and confirmation requirements. Use it only when the user requests generation and any required confirmation is obtained. Never request an API key in chat; direct integration credentials must be configured securely in the connector/platform.
+
+### 8. Check before delivery
 
 Verify the runtime, outline-to-script alignment, scene-to-narration alignment, character/location continuity, audio transitions, factual framing, and that every requested element appears somewhere in the pack. Flag unresolved research or tool limitations rather than inventing certainty.
 
@@ -91,6 +105,7 @@ Use this order unless the user requests another format:
 5. **Scene and sound timeline**
 6. **Copy-ready generation prompts**
 7. **Captions/on-screen text**
-8. **Continuity and final checklist**
+8. **Runway clip batch and assembly plan** when using Runway without a connected renderer
+9. **Continuity and final checklist**
 
 For a short request, keep the same core completeness but scale down the number of scenes. For a request explicitly asking only for one component, return only that component.
